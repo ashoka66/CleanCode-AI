@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCode AI - Java Code Analyzer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔍 CleanCode AI</h1>
+                <p class="subtitle">Professional Java Code Analysis Tool</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="grid">
+                <!-- Left Panel: Input -->
+                <section class="panel input-panel">
+                    <h2>📝 Submit Your Code</h2>
+                    
+                    <form id="codeForm" class="form">
+                        <!-- Code Input -->
+                        <div class="form-group">
+                            <label for="sourceCode">Java Source Code</label>
+                            <textarea 
+                                id="sourceCode" 
+                                name="sourceCode" 
+                                placeholder="Paste your Java code here..." 
+                                rows="15"
+                                required
+                            ></textarea>
+                            <div class="char-count">
+                                <span id="charCount">0</span> / 50,000 characters
+                            </div>
+                        </div>
+
+                        <!-- Optional Fields -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="className">Class Name (Optional)</label>
+                                <input 
+                                    type="text" 
+                                    id="className" 
+                                    name="className" 
+                                    placeholder="e.g., Solution"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="methodName">Method Name (Optional)</label>
+                                <input 
+                                    type="text" 
+                                    id="methodName" 
+                                    name="methodName" 
+                                    placeholder="e.g., main"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Analysis Options -->
+                        <div class="form-group">
+                            <label>Analysis Options</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="enableCompilation" checked>
+                                    <span>Enable Compilation</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="enableExecution" checked>
+                                    <span>Enable Execution</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="enableAIAnalysis" checked>
+                                    <span>Enable AI Analysis</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Analysis Level -->
+                        <div class="form-group">
+                            <label for="analysisLevel">Analysis Level</label>
+                            <select id="analysisLevel" name="analysisLevel">
+                                <option value="BASIC">Basic (Compilation & Checks)</option>
+                                <option value="STANDARD">Standard (+ Code Quality)</option>
+                                <option value="COMPREHENSIVE" selected>Comprehensive (+ AI Analysis)</option>
+                            </select>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-large" id="submitBtn">
+                            <span class="btn-text">Analyze Code</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </form>
+
+                    <!-- Info Box -->
+                    <div class="info-box">
+                        <h4>ℹ️ Quick Tips</h4>
+                        <ul>
+                            <li>Paste complete Java code or snippets</li>
+                            <li>Maximum 50,000 characters per submission</li>
+                            <li>AI analysis takes 30-60 seconds</li>
+                            <li>Results are displayed in real-time</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Right Panel: Output -->
+                <section class="panel output-panel">
+                    <!-- Status Section -->
+                    <div id="statusSection" class="status-section hidden">
+                        <h2>🔄 Analysis Progress</h2>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span id="progressPercent">0</span>%
+                            </div>
+                        </div>
+                        <div id="statusMessage" class="status-message">Connecting...</div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="resultsSection" class="results-section hidden">
+                        <div class="results-header">
+                            <h2>📊 Analysis Results</h2>
+                            <button class="btn btn-secondary btn-small" onclick="clearResults()">Clear</button>
+                        </div>
+
+                        <!-- Overall Score -->
+                        <div id="scoreCard" class="score-card">
+                            <div class="score-value" id="overallScore">--</div>
+                            <div class="score-label">Overall Score</div>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="compilation">🔨 Compilation</button>
+                            <button class="tab-btn" data-tab="execution">⚡ Execution</button>
+                            <button class="tab-btn" data-tab="issues">⚠️ Issues</button>
+                            <button class="tab-btn" data-tab="ai-analysis">🤖 AI Analysis</button>
+                            <button class="tab-btn" data-tab="performance">🚀 Performance</button>
+                        </div>
+
+                        <!-- Tab Contents -->
+                        <div class="tab-content">
+                            <!-- Compilation Tab -->
+                            <div id="compilation" class="tab-pane active">
+                                <div id="compilationContent"></div>
+                            </div>
+
+                            <!-- Execution Tab -->
+                            <div id="execution" class="tab-pane">
+                                <div id="executionContent"></div>
+                            </div>
+
+                            <!-- Issues Tab -->
+                            <div id="issues" class="tab-pane">
+                                <div id="issuesContent"></div>
+                            </div>
+
+                            <!-- AI Analysis Tab -->
+                            <div id="ai-analysis" class="tab-pane">
+                                <div id="aiAnalysisContent"></div>
+                            </div>
+
+                            <!-- Performance Tab -->
+                            <div id="performance" class="tab-pane">
+                                <div id="performanceContent"></div>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div id="summarySection" class="summary-section">
+                            <h3>📝 Summary</h3>
+                            <p id="summaryText"></p>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <h3>No Analysis Yet</h3>
+                        <p>Submit Java code on the left to begin analysis</p>
+                    </div>
+
+                    <!-- Error Section -->
+                    <div id="errorSection" class="error-section hidden">
+                        <div class="error-header">❌ Error</div>
+                        <div id="errorMessage" class="error-message"></div>
+                        <button class="btn btn-secondary btn-small" onclick="clearError()">Dismiss</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>CleanCode AI v1.0 | Professional Java Code Analysis</p>
+            <p class="footer-secondary">Session ID: <span id="sessionId">--</span></p>
+        </footer>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/websocket.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
